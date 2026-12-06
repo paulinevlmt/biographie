@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Me contacter</title>
+  <style>
+    :root {
+      --texte: #1f2328;
+      --discret: #59636e;
+      --bordure: #d0d7de;
+      --fond: #ffffff;
+      --fond-doux: #f6f8fa;
+      --accent: #1f4e79;
+      --succes: #1a7f37;
+      --erreur: #b42318;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+      color: var(--texte);
+      background: var(--fond);
+    }
+    main {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 3rem;
+    }
+    a { color: var(--accent); }
+    .retour { display: inline-block; margin-bottom: 1.25rem; font-size: 0.95rem; }
+    h1 { font-size: 1.8rem; margin: 0 0 0.75rem; }
+    h2 { font-size: 1.05rem; margin: 1.5rem 0 0.5rem; }
+    .intro { margin: 0 0 0.5rem; }
+    ul.themes { margin: 0 0 1rem; padding-left: 1.25rem; }
+    ul.themes li { margin: 0.2rem 0; }
+    .demandes {
+      background: var(--fond-doux);
+      border: 1px solid var(--bordure);
+      border-radius: 6px;
+      padding: 0.75rem 1rem;
+      margin: 0 0 2rem;
+    }
+    form { display: grid; gap: 1.1rem; }
+    .champ { display: grid; gap: 0.35rem; }
+    label { font-weight: 600; }
+    .facultatif, .obligatoire { font-weight: 400; color: var(--discret); font-size: 0.9rem; }
+    input, select, textarea {
+      font: inherit;
+      color: inherit;
+      width: 100%;
+      padding: 0.55rem 0.65rem;
+      border: 1px solid var(--bordure);
+      border-radius: 6px;
+      background: var(--fond);
+    }
+    textarea { min-height: 9rem; resize: vertical; }
+    input:focus, select:focus, textarea:focus, button:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+    .aide { margin: 0; font-size: 0.9rem; color: var(--discret); }
+    .ligne { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    @media (max-width: 520px) { .ligne { grid-template-columns: 1fr; } }
+    button {
+      justify-self: start;
+      font: inherit;
+      font-weight: 600;
+      padding: 0.6rem 1.4rem;
+      border: 1px solid var(--accent);
+      border-radius: 6px;
+      background: var(--accent);
+      color: #fff;
+      cursor: pointer;
+    }
+    button:disabled { opacity: 0.6; cursor: wait; }
+    #statut { min-height: 1.5rem; }
+    #statut:empty { display: none; }
+    #statut.succes, #statut.erreur {
+      padding: 0.75rem 1rem;
+      border-radius: 6px;
+      border: 1px solid;
+    }
+    #statut.succes { color: var(--succes); border-color: var(--succes); background: #eef9f1; }
+    #statut.erreur { color: var(--erreur); border-color: var(--erreur); background: #fdf0ef; }
+    #statut p { margin: 0; }
+    #statut p + p { margin-top: 0.35rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="retour" href="./index.html">← Retour à l'accueil</a>
+
+    <h1>Me contacter</h1>
+
+    <p class="intro">Je peux vous accompagner sur les thèmes suivants :</p>
+    <ul class="themes">
+      <li>Excel (tableaux croisés, formules)</li>
+      <li>Marketing digital (réseaux sociaux)</li>
+      <li>Prise de parole en public</li>
+      <li>Création de site web (HTML, GitHub Pages)</li>
+      <li>Préparation aux entretiens de stage</li>
+    </ul>
+
+    <p class="demandes">
+      Cette page accepte les demandes de cours, de coaching, ainsi que les
+      offres de CDD ou de CDI.
+    </p>
+
+    <form id="formulaire-contact" novalidate>
+      <div class="champ">
+        <label for="nom">Nom <span class="obligatoire">(obligatoire)</span></label>
+        <input id="nom" name="nom" type="text" required minlength="2" maxlength="80"
+               autocomplete="name">
+      </div>
+
+      <div class="champ">
+        <label for="email">Adresse e-mail <span class="obligatoire">(obligatoire)</span></label>
+        <input id="email" name="email" type="email" required autocomplete="email">
+      </div>
+
+      <div class="champ">
+        <label for="organisation">Organisation <span class="facultatif">(facultatif)</span></label>
+        <input id="organisation" name="organisation" type="text" maxlength="120"
+               autocomplete="organization">
+      </div>
+
+      <div class="champ">
+        <label for="message">Message <span class="obligatoire">(obligatoire)</span></label>
+        <textarea id="message" name="message" required minlength="10" maxlength="1500"
+                  aria-describedby="compteur"></textarea>
+        <p class="aide" id="compteur">0 / 1500 caractères (10 au minimum)</p>
+      </div>
+
+      <div class="ligne">
+        <div class="champ">
+          <label for="date_souhaitee">Date souhaitée <span class="facultatif">(facultatif)</span></label>
+          <input id="date_souhaitee" name="date_souhaitee" type="date"
+                 aria-describedby="aide-creneau">
+        </div>
+
+        <div class="champ">
+          <label for="heure_souhaitee">Heure souhaitée <span class="facultatif">(facultatif)</span></label>
+          <select id="heure_souhaitee" name="heure_souhaitee" aria-describedby="aide-creneau">
+            <option value=""></option>
+            <option value="09:00">09:00</option>
+            <option value="12:30">12:30</option>
+            <option value="17:00">17:00</option>
+            <option value="18:00">18:00</option>
+          </select>
+        </div>
+      </div>
+      <p class="aide" id="aide-creneau">
+        Le créneau (date et heure) sert seulement pour une demande de coaching.
+      </p>
+
+      <button type="submit" id="bouton-envoi">Envoyer</button>
+
+      <div id="statut" role="status" aria-live="polite"></div>
+    </form>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var URL_ENVOI = "https://pauv1307.app.n8n.cloud/webhook/contact-portfolio";
+      var CHAMPS = ["nom", "email", "organisation", "message", "date_souhaitee", "heure_souhaitee"];
+      var DELAI_MAX_MS = 15000;
+
+      var formulaire = document.getElementById("formulaire-contact");
+      var bouton = document.getElementById("bouton-envoi");
+      var statut = document.getElementById("statut");
+      var champDate = document.getElementById("date_souhaitee");
+      var champMessage = document.getElementById("message");
+      var compteur = document.getElementById("compteur");
+      var envoiEnCours = false;
+
+      // Date du jour au format AAAA-MM-JJ, en heure locale (pas en UTC).
+      function aujourdHui() {
+        var d = new Date();
+        var mois = String(d.getMonth() + 1).padStart(2, "0");
+        var jour = String(d.getDate()).padStart(2, "0");
+        return d.getFullYear() + "-" + mois + "-" + jour;
+      }
+
+      function majDateMin() {
+        champDate.min = aujourdHui();
+      }
+
+      function majCompteur() {
+        compteur.textContent = champMessage.value.length + " / 1500 caractères (10 au minimum)";
+      }
+
+      // Affiche une ou plusieurs lignes de texte, toujours via textContent.
+      function afficher(type, lignes) {
+        statut.className = type;
+        statut.replaceChildren();
+        lignes.forEach(function (texte) {
+          var p = document.createElement("p");
+          p.textContent = texte;
+          statut.appendChild(p);
+        });
+      }
+
+      function effacerStatut() {
+        statut.className = "";
+        statut.replaceChildren();
+      }
+
+      // Contrôles complémentaires : espaces seuls et date passée.
+      function verifierChamps() {
+        var nom = formulaire.elements.nom;
+        var message = formulaire.elements.message;
+
+        nom.setCustomValidity(
+          nom.value.trim().length > 0 && nom.value.trim().length < 2
+            ? "Le nom doit contenir au moins 2 caractères." : ""
+        );
+        message.setCustomValidity(
+          message.value.trim().length > 0 && message.value.trim().length < 10
+            ? "Le message doit contenir au moins 10 caractères." : ""
+        );
+        champDate.setCustomValidity(
+          champDate.value && champDate.value < aujourdHui()
+            ? "La date ne peut pas être antérieure à aujourd'hui." : ""
+        );
+        return formulaire.reportValidity();
+      }
+
+      function construireCorps() {
+        var params = new URLSearchParams();
+        CHAMPS.forEach(function (nomChamp) {
+          var valeur = formulaire.elements[nomChamp].value;
+          params.append(nomChamp, typeof valeur === "string" ? valeur.trim() : "");
+        });
+        return params;
+      }
+
+      function messageEchec() {
+        afficher("erreur", [
+          "L'envoi n'a pas pu aboutir. Votre message n'a pas été transmis. " +
+          "Veuillez réessayer plus tard."
+        ]);
+      }
+
+      async function lireJson(reponse) {
+        try {
+          return await reponse.json();
+        } catch (e) {
+          return null;
+        }
+      }
+
+      async function envoyer(evenement) {
+        evenement.preventDefault();
+        if (envoiEnCours) return;
+
+        majDateMin();
+        effacerStatut();
+        if (!verifierChamps()) return;
+
+        if (!/^https?:\/\//i.test(URL_ENVOI)) {
+          afficher("erreur", [
+            "Le formulaire n'est pas encore configuré : l'adresse d'envoi est manquante. " +
+            "Votre message n'a pas été transmis."
+          ]);
+          return;
+        }
+
+        envoiEnCours = true;
+        bouton.disabled = true;
+        bouton.textContent = "Envoi en cours…";
+
+        var controleur = new AbortController();
+        var minuteur = setTimeout(function () { controleur.abort(); }, DELAI_MAX_MS);
+
+        try {
+          var reponse = await fetch(URL_ENVOI, {
+            method: "POST",
+            body: construireCorps(),
+            signal: controleur.signal
+          });
+
+          var donnees = await lireJson(reponse);
+
+          if (
+            reponse.status === 200 &&
+            donnees !== null && typeof donnees === "object" &&
+            donnees.ok === true &&
+            typeof donnees.reference === "string" &&
+            typeof donnees.message === "string"
+          ) {
+            afficher("succes", [
+              donnees.message,
+              "Référence de votre demande : " + donnees.reference
+            ]);
+            formulaire.reset();
+            majCompteur();
+            majDateMin();
+          } else if (
+            reponse.status === 400 &&
+            donnees !== null && typeof donnees === "object" &&
+            typeof donnees.message === "string" && donnees.message.trim() !== ""
+          ) {
+            afficher("erreur", [donnees.message]);
+          } else if (reponse.status === 400) {
+            afficher("erreur", ["Certaines informations sont invalides. Veuillez vérifier le formulaire."]);
+          } else {
+            messageEchec();
+          }
+        } catch (erreur) {
+          messageEchec();
+        } finally {
+          clearTimeout(minuteur);
+          envoiEnCours = false;
+          bouton.disabled = false;
+          bouton.textContent = "Envoyer";
+        }
+      }
+
+      majDateMin();
+      majCompteur();
+      champMessage.addEventListener("input", majCompteur);
+      formulaire.addEventListener("input", function (e) {
+        if (e.target.setCustomValidity) e.target.setCustomValidity("");
+      });
+      formulaire.addEventListener("submit", envoyer);
+    })();
+  </script>
+</body>
+</html>
